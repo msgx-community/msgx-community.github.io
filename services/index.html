@@ -1,0 +1,32 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090909"><meta name="description" content="MSGX Community — SERVICES"><title>SERVICES · MSGX Community</title><link rel="stylesheet" href="../assets/site.css"><style>
+#services-cards .service-row{display:grid!important;grid-template-columns:88px minmax(0,1fr)!important;align-items:center!important;gap:16px!important;min-height:0!important;padding:18px!important;}
+#services-cards .service-art{display:block!important;width:88px!important;height:88px!important;min-width:88px!important;max-width:88px!important;max-height:88px!important;flex:none!important;object-fit:cover!important;box-sizing:border-box!important;border:1px solid rgba(205,178,125,.48)!important;border-radius:10px!important;padding:4px!important;background:linear-gradient(145deg,#171511,#090909)!important;box-shadow:0 4px 18px rgba(0,0,0,.28)!important;}
+#services-cards .service-copy{min-width:0!important;}
+#services-cards .service-copy h3{margin:0 0 7px!important;}
+#services-cards .service-copy p{margin:0 0 12px!important;}
+@media(max-width:520px){#services-cards .service-row{grid-template-columns:76px minmax(0,1fr)!important;gap:12px!important;padding:14px!important;}#services-cards .service-art{width:76px!important;height:76px!important;min-width:76px!important;max-width:76px!important;max-height:76px!important;}}
+</style></head><body><header><div class="wrap nav"><a class="brand" href="../">MSGX COMMUNITY</a><nav><a href="../">HOME</a><a href="/members/">COMMUNITY</a><a href="../board/">BOARD</a><a href="../services/">SERVICES</a><a href="../contact/">CONTACT</a><a href="../achievements.html">ACHIEVEMENTS</a><a href="../../#sonora">SONORA</a></nav><div class="nav-right"><div class="auth-area"><a class="login-btn" id="loginBtn" href="https://msgx-community.0648235014zaza.workers.dev/login">◉ LOGIN WITH DISCORD</a><button class="account-trigger" id="accountTrigger"><img alt="Discord avatar"><span>Discord User</span>⌄</button><div class="account-menu" id="accountMenu"><a href="../account/">MY ACCOUNT</a><button id="logoutBtn">LOG OUT</button></div></div><button class="menu" id="menu">MENU</button></div></div></header><main class="wrap"><section class="hero"><div class="eyebrow">MSGX Services</div><h1>SERVICES</h1><p>บริการและประสบการณ์จาก MSGX</p></section><section class="content"><h2>SERVICES</h2><div class="grid" id="services-cards">
+<div class="service service-row"><img class="service-art sonora-art" src="../assets/sonora-msgx.webp?v=2" alt="MSGX SONORA artwork"><div class="service-copy"><h3>MSGX SONORA</h3><p>ประสบการณ์เครื่องเล่นเพลงของ MSGX</p><a class="btn" href="../../">OPEN SONORA ↗</a></div></div>
+<div class="service service-row"><img class="service-art discord-guild-icon" src="" hidden alt="MSGX Discord server icon"><div class="service-copy"><h3>MSGX Discord Community</h3><p>พื้นที่หลักสำหรับสมาชิกและการติดต่อกับชุมชน</p><a class="btn" href="https://discord.gg/7d3FGRpRw" target="_blank" rel="noopener">JOIN DISCORD ↗</a></div></div>
+<div class="service service-row"><img class="service-art music-bot-art" src="../assets/msgx-music.webp?v=3" alt="MSGX Music bot artwork"><div class="service-copy"><h3>MSGX Music 🌙</h3><p>บอทเพลงสำหรับเปิดฟังเพลงร่วมกันภายใน Discord</p><a class="btn" href="https://discord.com/oauth2/authorize?client_id=1574674695477792808&scope=bot%20applications.commands&permissions=36775152" target="_blank" rel="noopener">INVITE BOT ↗</a></div></div>
+</div></section></main><footer><div class="wrap foot"><span>© 2026 MSGX COMMUNITY</span><div class="policies"><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Service</a><a href="../guidelines/">Community Guidelines</a><a href="../cookies/">Cookie Policy</a></div></div></footer><script src="../assets/site.js"></script><script>
+(async function(){
+ const icon=document.querySelector(".discord-guild-icon");
+ if(!icon)return;
+ const invite="7d3FGRpRw";
+ async function refreshGuildIcon(){
+  try{
+   const response=await fetch("https://discord.com/api/v10/invites/"+invite+"?with_counts=true",{cache:"no-store"});
+   if(!response.ok)throw new Error("Discord invite metadata unavailable: "+response.status);
+   const data=await response.json();
+   if(!data.guild||!data.guild.id||!data.guild.icon)throw new Error("Discord guild icon is not available");
+   const format=data.guild.icon.startsWith("a_")?"gif":"png";
+   icon.onload=()=>{icon.hidden=false;icon.style.display="block";};
+   icon.onerror=()=>{icon.hidden=true;icon.style.display="none";};
+   icon.src="https://cdn.discordapp.com/icons/"+data.guild.id+"/"+data.guild.icon+"."+format+"?size=256";
+  }catch(error){console.warn("MSGX Discord icon refresh failed",error);}
+ }
+ refreshGuildIcon();
+ setInterval(refreshGuildIcon,5*60*1000);
+})();
+</script></body></html>
