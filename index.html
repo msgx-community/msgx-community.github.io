@@ -77,8 +77,9 @@ document.getElementById('logoutBtn').addEventListener('click',()=>{localStorage.
 async function loadDiscordAccount(){
  try{
   const token=localStorage.getItem(AUTH_TOKEN_KEY);if(!token)return;const res=await fetch(AUTH_API+'/api/me',{headers:{'Accept':'application/json','Authorization':'Bearer '+token}});
-  if(!res.ok) return;
-  const data=await res.json();if(!data.authenticated||!data.user)return;
+  if(res.status===401){localStorage.removeItem(AUTH_TOKEN_KEY);return;}
+  if(!res.ok) throw new Error('Auth API HTTP '+res.status);
+  const data=await res.json();if(!data.authenticated||!data.user){localStorage.removeItem(AUTH_TOKEN_KEY);return;}
   const u=data.user,avatar=u.avatar_url||'https://cdn.discordapp.com/embed/avatars/0.png',name=u.global_name||u.username||'Discord User';
   document.getElementById('navAvatar').src=avatar;document.getElementById('menuAvatar').src=avatar;
   document.getElementById('navUsername').textContent=name;document.getElementById('menuUsername').textContent=name;
@@ -107,6 +108,6 @@ async function loadLeadershipProfiles(){
 loadLeadershipProfiles();
 setInterval(loadLeadershipProfiles,5*60*1000);
 
-if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=5').catch(()=>{}));}
+if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=6').catch(()=>{}));}
 </script>
 </body></html>
