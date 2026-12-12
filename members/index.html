@@ -105,7 +105,21 @@ async function loadCommunityDirectory(){
   status.textContent='สมาชิก TRAINEE ทั้งหมด '+profiles.length+' คน';
  }catch(error){status.textContent='ไม่สามารถโหลดรายชื่อสมาชิกได้ในขณะนี้ กรุณาลองใหม่ภายหลัง';console.warn('MSGX community directory unavailable',error);}
 }
+// Keep the directory fresh while the page is open. Guardian pushes role changes
+// to the API; this short poll makes the new roster appear without a manual reload.
+let communityDirectoryLoading = false;
+const originalLoadCommunityDirectory = loadCommunityDirectory;
+loadCommunityDirectory = async function(){
+ if(communityDirectoryLoading) return;
+ communityDirectoryLoading = true;
+ try { await originalLoadCommunityDirectory(); }
+ finally { communityDirectoryLoading = false; }
+};
 loadCommunityDirectory();
+setInterval(() => {
+ if(document.visibilityState === 'visible') loadCommunityDirectory();
+}, 8000);
+window.addEventListener('focus', () => loadCommunityDirectory());
 if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js?v=8').catch(()=>{}));}
 </script>
 </body></html>
