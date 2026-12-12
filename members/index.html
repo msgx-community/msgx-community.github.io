@@ -62,13 +62,13 @@ async function loadDiscordAccount(){
 }
 loadDiscordAccount();
 const COMMUNITY_API='https://msgx-sonora-api.0648235014zaza.workers.dev/community/members';
+let communityDirectorySignature = '';
 async function loadCommunityDirectory(){
  const guest=document.getElementById('communityGuest'),directory=document.getElementById('communityDirectory');
  const status=document.getElementById('communityStatus'),grid=document.getElementById('memberGrid');
- guest.hidden=false;directory.hidden=true;grid.replaceChildren();
  try{
   const session=await getDiscordSession();
-  if(!session){status.textContent='ไม่พบ Discord Session กรุณาเข้าสู่ระบบใหม่';return;}
+  if(!session){guest.hidden=false;directory.hidden=true;status.textContent='ไม่พบ Discord Session กรุณาเข้าสู่ระบบใหม่';return;}
   const token=session.token;
   guest.hidden=true;directory.hidden=false;status.textContent='กำลังโหลดรายชื่อสมาชิก…';
   const response=await fetch(COMMUNITY_API,{headers:{'Accept':'application/json','Authorization':'Bearer '+token},cache:'no-store'});
@@ -92,6 +92,12 @@ async function loadCommunityDirectory(){
   }
   if(!response.ok)throw new Error('HTTP '+response.status);
   const data=responseData,profiles=Array.isArray(data.profiles)?data.profiles:[];
+  const signature=JSON.stringify(profiles);
+  if(signature===communityDirectorySignature){
+   status.textContent=profiles.length?'สมาชิก TRAINEE ทั้งหมด '+profiles.length+' คน':'ยังไม่มีข้อมูลสมาชิก TRAINEE ที่ซิงก์เข้ามา';
+   return;
+  }
+  communityDirectorySignature=signature;
   grid.replaceChildren();
   if(!profiles.length){status.textContent='ยังไม่มีข้อมูลสมาชิก TRAINEE ที่ซิงก์เข้ามา';return;}
   for(const profile of profiles){
